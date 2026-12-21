@@ -1,0 +1,1 @@
+{"name":"print-fold","version":"1.0.0","type":"module","scripts":{"build":"vite build","dev":"vite","test":"node test.mjs"},"devDependencies":{"vite":"6.4.1"}}

@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f0f2f6"><title>PrintFold | How many sheets?</title><link rel="stylesheet" href="./style.css"></head>
+<body><header><a href="./" class=word>Print<span>Fold</span></a><p>Paper planning for small print runs</p><div><button id="share">Copy setup</button> <button class=primary id="print">Print plan</button></div></header>
+<main><section class=inputs><small>01 &nbsp; The order</small><h1>Plan a print run</h1>
+<label for=example>Start with an example</label><select id=example><option>A6 postcards on A3</option><option>Market labels on A3</option><option>Concert passes on A4</option><option>Wedding place cards</option></select>
+<form id=spec>
+<div class=pair><label>Sheet width<input id=w type=number min=10 max=1500 required></label><label>Height<input id=h type=number min=10 max=1500 required></label></div>
+<div class=pair><label>Card width<input id=a type=number min=10 max=1500 required></label><label>Height<input id=b type=number min=10 max=1500 required></label></div>
+<div class=pair><label>Edge margin<input id=margin type=number min=0 max=250 required></label><label>Gutter<input id=gap type=number min=0 max=50 required></label></div>
+<label>Total copies<input id=n type=number min=1 max=1000000 required></label>
+<label class=check><input id=rotate type=checkbox>Allow quarter turns</label></form>
+<p class=expl>All sizes are in mm. Include bleed in the card dimensions. Turn rotation off for directional stock.</p></section>
+<section class=art><div class=split><small>02 &nbsp; Sheet proof</small><select aria-label="Compare layouts" id=mode><option value=best>Best split or grid</option><option value=grid>Best single grid</option><option value=baseline>Original orientation</option></select></div>
+<div id=nav><button class=active id=first>First sheet</button><button id=last>Last sheet</button></div>
+<div id=proof></div>
+<div id=caption></div><div id=legend><span>Original</span><span>Rotated</span><span>Unused</span></div></section>
+<section class=receipt><small>03 &nbsp; Stock to pull</small><div id=report aria-live=polite></div><button id=download>Download cut list (CSV)</button><p id=msg role=status></p><details><summary>How we compare layouts</summary><p>The planner compares a straight grid, a rotated grid and every two-block layout with one straight partition and one orientation per block. Each choice reserves the edge margin and a full gutter. More complex nesting may fit more cards. Stock counts exclude setup sheets.</p></details></section></main>
+<footer>PrintFold &nbsp; / &nbsp; The proof shows positions, not a full-size template. Production tolerances vary. Check a sample sheet first.</footer>
+<script type=module src="./main.js"></script></body></html>
